@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('shield',{openFile:()=>ipcRenderer.invoke('open-file'),saveFile:d=>ipcRenderer.invoke('save-file',d),openFolder:()=>ipcRenderer.invoke('open-folder'),external:u=>ipcRenderer.invoke('external',u)});
